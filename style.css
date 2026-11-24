@@ -445,3 +445,12 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .2em;
 .sponsor-cta { font: 800 .72rem/1 var(--body); background: var(--ink); color: var(--cyan); padding: 6px 10px; border-radius: 6px; font-style: normal; }
 .sponsor-cta i { font-style: normal; }
 .sponsor:hover .sponsor-cta { background: var(--yellow); color: var(--ink); }
+
+/* artist + guest image links */
+.cast-art-link { display: block; flex: none; border-radius: 50%; }
+.cast-art-link .cast-art { display: block; transition: transform .2s ease; }
+.cast-art-link:hover .cast-art, .cast-art-link:focus-visible .cast-art { transform: rotate(0) scale(1.06); }
+.g-photo-link { position: absolute; inset: 0; display: block; }
+.g-photo-link .g-photo { transition: transform .25s ease; }
+.g-photo-link:hover .g-photo, .g-photo-link:focus-visible .g-photo { transform: scale(1.04); }
+.cast-art-link:focus-visible, .g-photo-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

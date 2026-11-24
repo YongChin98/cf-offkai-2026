@@ -73,12 +73,13 @@
   /* ---------- guest performers: Kokoa confirmed, the rest to be announced ---------- */
   const qMark = `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M40 44a20 20 0 1 1 30 17c-8 5-10 8-10 17" fill="none" stroke="#101014" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="102" r="7.5" fill="#101014"/></svg>`;
   const GUESTS = [
-    { name: 'Kokoa', photo: 'img/guest-kokoa.webp', alt: 'Kokoa, a cosplayer with white twin tails and a holographic jacket', lines: 'Oshi: 🐧<br><a href="https://www.instagram.com/qb_kokoa/" target="_blank" rel="noopener">@qb_kokoa ↗</a>', bg: '#7fe9ff' },
+    { name: 'Kokoa', photo: 'img/guest-kokoa.webp', url: 'https://www.instagram.com/qb_kokoa/', alt: 'Kokoa, a cosplayer with white twin tails and a holographic jacket', lines: 'Oshi: 🐧<br><a href="https://www.instagram.com/qb_kokoa/" target="_blank" rel="noopener">@qb_kokoa ↗</a>', bg: '#7fe9ff' },
+    { name: 'Akino', photo: 'img/guest-akino.webp?v=2', url: 'https://www.instagram.com/_akinokaze', alt: 'Akino, a cosplayer with long lavender hair, glasses and a black outfit, looking back over the shoulder on a city street at night', lines: 'Oshi: ☄️<br><a href="https://www.instagram.com/_akinokaze" target="_blank" rel="noopener">IG ↗</a> · <a href="https://x.com/_akinokaze_" target="_blank" rel="noopener">X ↗</a>', bg: '#c9b6ff' },
     { name: 'To be announced', art: qMark, lines: 'More guests soon', bg: '#ffe14a', tba: true }
   ];
   safe(() => {
     $('#guestList').innerHTML = GUESTS.map((g, i) => `<li class="frame gframe${g.tba ? ' is-tba' : ''}" style="--c:${g.bg}">
-      <div class="frame-in">${g.photo ? `<img class="g-photo" src="${g.photo}" width="500" height="660" alt="${g.alt}">` : `<div class="g-art">${g.art}</div>`}</div>${heartPair(i > 1)}
+      <div class="frame-in">${g.photo ? (g.url ? `<a class="g-photo-link" href="${g.url}" target="_blank" rel="noopener" aria-label="${g.name} on Instagram">` : '') + `<img class="g-photo" src="${g.photo}" width="500" height="660" alt="${g.alt}">` + (g.url ? '</a>' : '') : `<div class="g-art">${g.art}</div>`}</div>${heartPair(i > 1)}
       <div class="plate"><h3>${g.name}</h3><p>${g.lines}</p></div></li>`).join('');
   });
 
