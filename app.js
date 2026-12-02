@@ -75,6 +75,7 @@
   const GUESTS = [
     { name: 'Kokoa', photo: 'img/guest-kokoa.webp', url: 'https://www.instagram.com/qb_kokoa/', alt: 'Kokoa, a cosplayer with white twin tails and a holographic jacket', lines: 'Oshi: 🐧<br><a href="https://www.instagram.com/qb_kokoa/" target="_blank" rel="noopener">@qb_kokoa ↗</a>', bg: '#7fe9ff' },
     { name: 'Akino Kaze', photo: 'img/guest-akino.webp?v=2', url: 'https://www.instagram.com/_akinokaze', alt: 'Akino Kaze, a cosplayer with long lavender hair, glasses and a black outfit, looking back over the shoulder on a city street at night', lines: 'Oshi: ☄️<br><a href="https://www.instagram.com/_akinokaze" target="_blank" rel="noopener">IG ↗</a> · <a href="https://x.com/_akinokaze_" target="_blank" rel="noopener">X ↗</a>', bg: '#c9b6ff' },
+    { name: 'DJ Bryty', photo: 'img/guest-bryty.webp', url: 'https://www.instagram.com/real.bryty/', alt: 'DJ Bryty, a cosplayer with black and blue twin tails and a blue top, making a rock hand sign', lines: 'DJ Guest 🎧<br><a href="https://www.instagram.com/real.bryty/" target="_blank" rel="noopener">@real.bryty ↗</a>', bg: '#8fb4ff' },
     { name: 'To be announced', art: qMark, lines: 'More guests soon', bg: '#ffe14a', tba: true }
   ];
   safe(() => {
