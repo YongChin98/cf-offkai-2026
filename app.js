@@ -49,20 +49,22 @@
 
   /* ---------- lineup: the four talents at hololive Meet SUPER KARAOKE PARTY ---------- */
   const LINEUP = [
-    { id: 'sora', unit: 'hololive Generation 0', bg: '#7fe9ff' },
-    { id: 'iofi', unit: 'hololive AREA15', bg: '#ff8cc3' },
-    { id: 'baelz', unit: 'hololive -Promise-', bg: '#b997ff' },
-    { id: 'hajime', unit: 'ReGLOSS', bg: '#ffe14a' },
+    { id: 'sora', img: 'img/talent-sora.webp?v=5', unit: 'hololive Generation 0', bg: '#7fe9ff' },
+    { id: 'iofi', img: 'img/talent-iofi.webp?v=5', unit: 'hololive AREA15', bg: '#ff8cc3' },
+    { id: 'baelz', img: 'img/talent-baelz.webp?v=5', unit: 'hololive -Promise-', bg: '#b997ff' },
+    { id: 'hajime', img: 'img/talent-hajime.webp?v=5', unit: 'ReGLOSS', bg: '#ffe14a' },
     { id: 'mela', name: 'Achichi Mela', unit: 'ASOBI★MAWARI-TAI!', bg: '#ffffff' },
     { id: 'sopia', name: 'Sorashina Sopia', unit: 'ASOBI★MAWARI-TAI!', bg: '#7fe9ff' },
     { id: 'tsuzuri', name: 'Suzuna Tsuzuri', unit: 'ASOBI★MAWARI-TAI!', bg: '#ff8cc3' },
     { id: 'kyoko', name: 'Hyakuto Kyoko', unit: 'ASOBI★MAWARI-TAI!', bg: '#ffe14a' }
   ];
   /* top row: the main event talents; bottom row: the ASOBI★MAWARI-TAI! members */
+  /* talent art for the SUPER Karaoke cards is ready but hidden for now: set to true to show it */
+  const SHOW_TALENT_ART = false;
   const card = (t, i) => {
     const name = t.name || byId[t.id].en;
     return `<li class="frame" style="--c:${t.bg}">
-      <div class="frame-in"><div class="g-art" role="img" aria-label="${name} icon">${ICON[t.id](t.bg)}</div></div>${heartPair(i > 1)}
+      <div class="frame-in">${t.img && SHOW_TALENT_ART ? `<div class="g-art g-chibi"><img src="${t.img}" alt="${name} chibi illustration" loading="lazy"></div>` : `<div class="g-art" role="img" aria-label="${name} icon">${ICON[t.id](t.bg)}</div>`}</div>${heartPair(i > 1)}
       <div class="plate" style="--n:${name.length};--u:${t.unit.length}"><h3>${name}</h3><p>${t.unit}</p></div></li>`;
   };
   safe(() => {
@@ -75,8 +77,8 @@
   const GUESTS = [
     { name: 'Kokoa', photo: 'img/guest-kokoa.webp', url: 'https://www.instagram.com/qb_kokoa/', alt: 'Kokoa, a cosplayer with white twin tails and a holographic jacket', lines: 'Oshi: 🐧<br><a href="https://www.instagram.com/qb_kokoa/" target="_blank" rel="noopener">@qb_kokoa ↗</a>', bg: '#7fe9ff' },
     { name: 'Akino Kaze', photo: 'img/guest-akino.webp?v=2', url: 'https://www.instagram.com/_akinokaze', alt: 'Akino Kaze, a cosplayer with long lavender hair, glasses and a black outfit, looking back over the shoulder on a city street at night', lines: 'Oshi: ☄️<br><a href="https://www.instagram.com/_akinokaze" target="_blank" rel="noopener">IG ↗</a> · <a href="https://x.com/_akinokaze_" target="_blank" rel="noopener">X ↗</a>', bg: '#c9b6ff' },
-    { name: 'DJ Bryty', photo: 'img/guest-bryty.webp', url: 'https://www.instagram.com/real.bryty/', alt: 'DJ Bryty, a cosplayer with black and blue twin tails and a blue top, making a rock hand sign', lines: 'DJ Guest 🎧<br><a href="https://www.instagram.com/real.bryty/" target="_blank" rel="noopener">@real.bryty ↗</a>', bg: '#8fb4ff' },
-    { name: 'To be announced', art: qMark, lines: 'More guests soon', bg: '#ffe14a', tba: true }
+    { name: 'DJ Bryty', photo: 'img/guest-bryty.webp', url: 'https://www.instagram.com/real.bryty/', alt: 'DJ Bryty, a cosplayer with black and blue twin tails and a blue top, making a rock hand sign', lines: 'Guest DJ 🎧<br><a href="https://www.instagram.com/real.bryty/" target="_blank" rel="noopener">@real.bryty ↗</a>', bg: '#8fb4ff' },
+    { name: 'DJ Peko', photo: 'img/guest-peko.webp', url: 'https://www.instagram.com/dj_peko_/', alt: 'DJ Peko in a bucket hat and olive jacket, resting an arm on a Pioneer CDJ', lines: 'Guest DJ 🎧<br><a href="https://www.instagram.com/dj_peko_/" target="_blank" rel="noopener">@dj_peko_ ↗</a>', bg: '#ffe14a' }
   ];
   safe(() => {
     $('#guestList').innerHTML = GUESTS.map((g, i) => `<li class="frame gframe${g.tba ? ' is-tba' : ''}" style="--c:${g.bg}">

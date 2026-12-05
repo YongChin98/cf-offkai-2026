@@ -454,3 +454,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .2em;
 .g-photo-link .g-photo { transition: transform .25s ease; }
 .g-photo-link:hover .g-photo, .g-photo-link:focus-visible .g-photo { transform: scale(1.04); }
 .cast-art-link:focus-visible, .g-photo-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* SUPER Karaoke talent chibi art */
+.hero-frames .g-chibi { inset: 0; overflow: hidden; }
+.g-chibi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform .5s var(--ease); }
+.frame:hover .g-chibi img { transform: scale(1.08); }
