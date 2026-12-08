@@ -60,7 +60,7 @@
   ];
   /* top row: the main event talents; bottom row: the ASOBI★MAWARI-TAI! members */
   /* talent art for the SUPER Karaoke cards is ready but hidden for now: set to true to show it */
-  const SHOW_TALENT_ART = false;
+  const SHOW_TALENT_ART = true;
   const card = (t, i) => {
     const name = t.name || byId[t.id].en;
     return `<li class="frame" style="--c:${t.bg}">
