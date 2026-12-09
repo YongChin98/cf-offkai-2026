@@ -53,10 +53,10 @@
     { id: 'iofi', img: 'img/talent-iofi.webp?v=5', unit: 'hololive AREA15', bg: '#ff8cc3' },
     { id: 'baelz', img: 'img/talent-baelz.webp?v=5', unit: 'hololive -Promise-', bg: '#b997ff' },
     { id: 'hajime', img: 'img/talent-hajime.webp?v=5', unit: 'ReGLOSS', bg: '#ffe14a' },
-    { id: 'mela', name: 'Achichi Mela', unit: 'ASOBI★MAWARI-TAI!', bg: '#ffffff' },
-    { id: 'sopia', name: 'Sorashina Sopia', unit: 'ASOBI★MAWARI-TAI!', bg: '#7fe9ff' },
-    { id: 'tsuzuri', name: 'Suzuna Tsuzuri', unit: 'ASOBI★MAWARI-TAI!', bg: '#ff8cc3' },
-    { id: 'kyoko', name: 'Hyakuto Kyoko', unit: 'ASOBI★MAWARI-TAI!', bg: '#ffe14a' }
+    { id: 'mela', img: 'img/talent-mela.webp', name: 'Achichi Mela', unit: 'ASOBI★MAWARI-TAI!', bg: '#ffffff' },
+    { id: 'sopia', img: 'img/talent-sopia.webp', name: 'Sorashina Sopia', unit: 'ASOBI★MAWARI-TAI!', bg: '#7fe9ff' },
+    { id: 'tsuzuri', img: 'img/talent-tsuzuri.webp', name: 'Suzuna Tsuzuri', unit: 'ASOBI★MAWARI-TAI!', bg: '#ff8cc3' },
+    { id: 'kyoko', img: 'img/talent-kyoko.webp', name: 'Hyakuto Kyoko', unit: 'ASOBI★MAWARI-TAI!', bg: '#ffe14a' }
   ];
   /* top row: the main event talents; bottom row: the ASOBI★MAWARI-TAI! members */
   /* talent art for the SUPER Karaoke cards is ready but hidden for now: set to true to show it */
@@ -64,7 +64,7 @@
   const card = (t, i) => {
     const name = t.name || byId[t.id].en;
     return `<li class="frame" style="--c:${t.bg}">
-      <div class="frame-in">${t.img && SHOW_TALENT_ART ? `<div class="g-art g-chibi"><img src="${t.img}" alt="${name} chibi illustration" loading="lazy"></div>` : `<div class="g-art" role="img" aria-label="${name} icon">${ICON[t.id](t.bg)}</div>`}</div>${heartPair(i > 1)}
+      <div class="frame-in">${t.img && SHOW_TALENT_ART ? `<div class="g-art g-chibi"><img src="${t.img}" alt="${name} illustration" loading="lazy"></div>` : `<div class="g-art" role="img" aria-label="${name} icon">${ICON[t.id](t.bg)}</div>`}</div>${heartPair(i > 1)}
       <div class="plate" style="--n:${name.length};--u:${t.unit.length}"><h3>${name}</h3><p>${t.unit}</p></div></li>`;
   };
   safe(() => {
