@@ -102,21 +102,23 @@
 
   /* ---------- run of show, Friday 18 Dec 2026, Malaysia time ---------- */
   const START = Date.UTC(2026, 11, 18, 11, 0); /* 19:00 MYT */
+  /* [minutes after 19:00, start, end, what, colour] */
   const SHOW = [
-    [0, '19:00', 'Doors open, ticket check, lanyards', 'Entry', '#ffe14a'],
-    [30, '19:30', 'Opening, house rules, safety notice', 'Stage', '#ff8cc3'],
-    [40, '19:40', 'Mingling: food, drinks, photos', 'Social', '#ffffff'],
-    [80, '20:20', 'Performance 1', 'Stage', '#ff8cc3'],
-    [95, '20:35', 'Performance 2', 'Stage', '#ff8cc3'],
-    [110, '20:50', 'Lucky draw', 'Draw', '#ffe14a'],
-    [130, '21:10', 'DJ party: DJ Kohaku', 'DJ', '#28dcff'],
-    [145, '21:25', 'Dance performance: Rina and Hana', 'Dance', '#b997ff'],
-    [160, '21:40', 'DJ party: DJ Mirai', 'DJ', '#28dcff'],
-    [175, '21:55', 'Closing, group photo, Karaoke Party reminder', 'Stage', '#ff8cc3'],
-    [200, '22:20', 'Free mingling and photos', 'Social', '#ffffff'],
-    [240, '23:00', 'Event ends.', 'End', '#ffe14a']
+    [0, '19:00', '19:30', 'Doors Open', '#ffe14a'],
+    [30, '19:30', '19:50', 'Let\'s Get Started!', '#ff8cc3'],
+    [50, '19:50', '20:10', 'Akino Kaze', '#c9b6ff'],
+    [70, '20:10', '20:30', 'Kokoa', '#7fe9ff'],
+    [90, '20:30', '20:45', 'Hangout Session', '#ffffff'],
+    [105, '20:45', '21:00', 'Lucky Draw', '#ffe14a'],
+    [120, '21:00', '21:40', 'DJ Bryty', '#8fb4ff'],
+    [160, '21:40', '22:20', 'DJ Peko', '#ffe14a'],
+    [200, '22:20', '22:30', 'Party Ends', '#ff8cc3']
   ];
-  /* timetable is to be announced: the SHOW rows are not rendered for now */
+  const SHOW_END = 210; /* 22:30 */
+  safe(() => {
+    $('#departures').innerHTML = SHOW.map(s =>
+      `<li class="dep" style="--c:${s[4]}"><span class="t">${s[1]} – ${s[2]}</span><span class="n">${s[3]}</span></li>`).join('');
+  });
 
   function fmtEta(ms) {
     const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
@@ -131,11 +133,11 @@
     if (rel < 0) {
       if (rows[0]) { rows[0].classList.add('is-next'); $('.n', rows[0]).dataset.flag = 'Next'; }
       eta.innerHTML = fmtEta(START - now);
-    } else if (rel <= 240) {
+    } else if (rel < SHOW_END) {
       let idx = 0; SHOW.forEach((s, i) => { if (rel >= s[0]) idx = i; });
       if (rows[idx]) { rows[idx].classList.add('is-live'); $('.n', rows[idx]).dataset.flag = 'Now'; }
       head.textContent = 'Happening now';
-      eta.textContent = SHOW[idx][2];
+      eta.textContent = SHOW[idx][3];
     } else {
       head.textContent = 'Thanks for coming';
     }
